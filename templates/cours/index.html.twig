@@ -1,0 +1,22 @@
+{# templates/cours/index.html.twig #}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des cours</title>
+</head>
+<body>
+    <h1>Liste des cours</h1>
+    <ul>
+        {% for c in cours %}
+            <li>
+                <strong>{{ c.titre }}</strong> - Publié le {{ c.datePublication|date('d/m/Y') }}<br>
+                {{ c.description }} <br>
+                Durée : {{ c.duree }} minutes
+            </li>
+        {% else %}
+            <li>Aucun cours trouvé.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
